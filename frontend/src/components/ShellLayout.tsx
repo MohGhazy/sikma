@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
 import { useSimAkm } from '../store/SimAkmContext';
 import { AppScreen } from '../types/simakm';
 
@@ -18,26 +19,68 @@ const ROLE_LABELS: Record<string, string> = {
   admin_master: 'Admin Master',
 };
 
+const STAGE_EXPECTED_STATUS: Record<string, string> = {
+  dpa: 'menunggu_dpa',
+  admin_kemahasiswaan: 'menunggu_admin',
+  kaprodi: 'menunggu_kaprodi',
+};
+
 export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, activeRole, switchRole, logout, hasPermission } = useAuth();
   const { activeScreen, setActiveScreen, toasts, dismissToast } = useSimAkm();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [queueBadgeCount, setQueueBadgeCount] = useState<number>(0);
 
   const roleName = activeRole?.role_name || 'mahasiswa';
+
+  // Ambil jumlah antrean validasi (atau pengajuan ditolak untuk mahasiswa) secara real-time
+  const fetchSidebarBadge = useCallback(async () => {
+    if (!user || !activeRole) return;
+    try {
+      if (hasPermission('validasi.view')) {
+        const res = await api.get<any[]>(`/pengajuan/?active_role=${roleName}`);
+        const expected = STAGE_EXPECTED_STATUS[roleName];
+        const count = (res.data || []).filter((p) => p.status_validasi === expected).length;
+        setQueueBadgeCount(count);
+      } else if (hasPermission('dashboard.mahasiswa')) {
+        const res = await api.get<any[]>('/pengajuan/');
+        const rejectedCount = (res.data || []).filter((p) => p.status_validasi === 'ditolak').length;
+        setQueueBadgeCount(rejectedCount);
+      } else {
+        setQueueBadgeCount(0);
+      }
+    } catch {
+      // Abaikan diam-diam jika offline
+    }
+  }, [user, activeRole, roleName]);
+
+  useEffect(() => {
+    fetchSidebarBadge();
+  }, [fetchSidebarBadge, activeScreen]);
 
   const navItems: NavItem[] = [
     ...(hasPermission('dashboard.mahasiswa')
       ? [
           { id: 'dashboard' as AppScreen, label: 'Dashboard', icon: 'dashboard' },
           { id: 'pengajuan' as AppScreen, label: 'Ajukan Kegiatan', icon: 'add_circle' },
-          { id: 'riwayat' as AppScreen, label: 'Riwayat Pengajuan', icon: 'history' },
+          {
+            id: 'riwayat' as AppScreen,
+            label: 'Riwayat Pengajuan',
+            icon: 'history',
+            badge: queueBadgeCount > 0 ? queueBadgeCount : undefined,
+          },
           { id: 'profil' as AppScreen, label: 'Profil & DPA', icon: 'badge' },
         ]
       : []),
     ...(hasPermission('validasi.view')
       ? [
-          { id: 'validasi' as AppScreen, label: 'Antrean Validasi', icon: 'fact_check' },
+          {
+            id: 'validasi' as AppScreen,
+            label: 'Antrean Validasi',
+            icon: 'fact_check',
+            badge: queueBadgeCount > 0 ? queueBadgeCount : undefined,
+          },
           { id: 'riwayat-validasi' as AppScreen, label: 'Riwayat Validasi', icon: 'history' },
         ]
       : []),
@@ -137,7 +180,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                     className={`px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm tabular-nums shrink-0 ${
                       isActive
                         ? 'bg-surface-card text-accent'
-                        : 'bg-white/15 text-on-primary'
+                        : 'bg-error text-on-primary'
                     }`}
                   >
                     {item.badge}
@@ -148,7 +191,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
           })}
         </nav>
 
-        {/* Real Multi-Role Switcher (Hanya tampil jika user punya > 1 peran, misal DPA + Kaprodi) */}
+        {/* Multi-Role Switcher */}
         {user && user.roles.length > 1 && (
           <div className="pt-gutter-md border-t border-white/15 flex flex-col gap-gutter-sm">
             <span className="font-label text-label-sm text-primary-container/80 uppercase tracking-wider px-gutter-xs">
@@ -180,7 +223,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
         )}
       </div>
 
-      {/* Bottom Real Profile Card & Logout */}
+      {/* Bottom Profile Card & Logout */}
       <div className="flex flex-col gap-gutter-sm">
         {user && (
           <div className="rounded-xl bg-surface-card text-on-surface-card p-gutter-lg flex flex-col gap-gutter-sm border border-outline">

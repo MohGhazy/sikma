@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
+const QUICK_ACCOUNTS = [
+  { label: 'Mhs Ilkom (25010001)', user: '25010001' },
+  { label: 'Mhs Hukum (24010002)', user: '24010002' },
+  { label: 'DPA Ilkom (07100101)', user: '07100101' },
+  { label: 'Kaprodi Ilkom (07100103)', user: '07100103' },
+  { label: 'DPA+Kaprodi Hukum (07100102)', user: '07100102' },
+  { label: 'Admin Kemahasiswaan (admin_fsh)', user: 'admin_fsh' },
+  { label: 'Admin Master (admin_master)', user: 'admin_master' },
+];
+
 export const LoginScreen: React.FC = () => {
   const { login } = useAuth();
   const [username, setUsername] = useState('');
@@ -23,6 +33,12 @@ export const LoginScreen: React.FC = () => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const fillDemoAccount = (demoUser: string) => {
+    setUsername(demoUser);
+    setPassword('sikma123');
+    setError(null);
   };
 
   return (
@@ -104,12 +120,23 @@ export const LoginScreen: React.FC = () => {
             <span>{submitting ? 'Memverifikasi...' : 'Masuk'}</span>
           </button>
 
-          {/* Info Akun Uji (Dummy-First) */}
-          <div className="pt-gutter-md border-t border-outline text-body-sm text-text-muted">
-            <p className="font-label text-label-sm uppercase mb-1">Akun Uji Lokal (sandi: sikma123)</p>
-            <p className="font-mono text-mono-sm">
-              Mhs: 25010001 &bull; DPA: 07100101 &bull; Multi-Role: 07100102 &bull; Admin: admin_fsh
+          {/* Info Akun Uji (5 Role Atomik — klik untuk isi otomatis) */}
+          <div className="pt-gutter-md border-t border-outline flex flex-col gap-gutter-xs">
+            <p className="font-label text-label-sm uppercase text-text-muted">
+              Akun Uji Lokal (sandi: sikma123 — klik untuk isi)
             </p>
+            <div className="flex flex-wrap gap-1.5 mt-1">
+              {QUICK_ACCOUNTS.map((acc) => (
+                <button
+                  key={acc.user}
+                  type="button"
+                  onClick={() => fillDemoAccount(acc.user)}
+                  className="px-2 py-1 rounded-DEFAULT border border-outline bg-surface hover:bg-primary-container hover:border-accent font-mono text-mono-sm text-on-surface transition-colors"
+                >
+                  {acc.label}
+                </button>
+              ))}
+            </div>
           </div>
         </form>
       </div>
