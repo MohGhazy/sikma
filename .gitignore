@@ -1,0 +1,21 @@
+cat << 'EOF' > .gitignore
+# Python & Django
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+backend/media/
+
+# Node & Frontend
+node_modules/
+dist/
+.env.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+EOF

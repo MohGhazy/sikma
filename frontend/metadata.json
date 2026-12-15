@@ -1,0 +1,8 @@
+{
+  "name": "SIM-AKM — Sistem Kredit Poin Mahasiswa",
+  "description": "Sistem Informasi Manajemen Aktivitas dan Kredit Poin Mahasiswa dengan alur pengajuan, validasi berjenjang (DPA, Admin, Kaprodi), konfigurasi rubrik poin, dan manajemen pengguna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

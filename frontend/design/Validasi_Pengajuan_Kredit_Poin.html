@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validasi Pengajuan Kredit Poin — SIM-AKM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8543fc8742e46606===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#EEF0FF',
+        'on-accent-container': '#002A78',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F294A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F294A',
+        'surface-muted': '#EFF1F3',
+        'on-surface-muted': '#44474E',
+        'outline': '#E2E8F0',
+        'outline-strong': '#C4C6CF',
+        'text-secondary': '#44474E',
+        'text-muted': '#5B5E66',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#003824',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000A',
+        'error-text': '#B91A24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Left Sidebar (Consistent SIM-AKM Institutional Shell) -->
+    <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between p-gutter-xl border-r border-outline">
+      <div class="flex flex-col gap-section">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary tracking-tight">SIM-AKM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Sistem Kredit Poin</span>
+          </div>
+        </div>
+
+        <!-- Validator Navigation -->
+        <nav aria-label="Navigasi Validator" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#antrean-validasi" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg">Antrean Validasi</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card text-accent font-label text-label-sm tabular-nums">12</span>
+          </a>
+
+          <a href="#riwayat-validasi" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Riwayat Validasi</span>
+          </a>
+
+          <a href="#katalog-rubrik" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Katalog Rubrik Poin</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Validator Info Card -->
+      <div class="rounded-xl bg-surface-card text-on-surface-card p-gutter-lg flex flex-col gap-gutter-sm border border-outline">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase">Multi-Peran Aktif</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">DPA &amp; Kaprodi</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dr. Hendra Wijaya, M.Kom.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">NIDN 0412087802</p>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Unit</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-right">Ilmu Komunikasi</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 bg-surface-card border-b border-outline px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-lg flex-wrap">
+          <div class="flex items-center gap-gutter-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface whitespace-nowrap">Antrean Validasi Pengajuan</h1>
+            <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums whitespace-nowrap">
+              12 Menunggu Tindakan
+            </span>
+          </div>
+
+          <!-- Role Switcher Dropdown (Multi-Role Kaprodi & DPA) -->
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <div class="relative">
+              <button id="validator-role-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-container border border-accent text-on-primary-container font-label text-label-md hover:bg-accent-container transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">admin_panel_settings</span>
+                <span id="validator-role-label" data-design-text-token="label-md">Mode Aktif: Ketua Program Studi (Prodi Ilmu Komunikasi)</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card text-accent font-label text-label-sm">DPA &amp; Kaprodi</span>
+                <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="validator-role-menu" role="listbox" hidden class="absolute right-0 mt-gutter-xs w-80 rounded-xl bg-surface-card border border-outline shadow-sm p-gutter-xs z-30 flex flex-col gap-gutter-xs">
+                <button type="button" role="option" aria-selected="true" data-role="Mode Aktif: Ketua Program Studi (Prodi Ilmu Komunikasi)" class="v-role-opt flex items-center justify-between px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-md text-left">
+                  <span>Ketua Program Studi (Prodi Ilmu Komunikasi)</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </button>
+                <button type="button" role="option" aria-selected="false" data-role="Mode Aktif: Dosen Pembimbing Akademik (DPA)" class="v-role-opt flex items-center justify-between px-gutter-md py-gutter-sm rounded-DEFAULT hover:bg-surface-muted text-on-surface font-label text-label-md text-left">
+                  <span>Dosen Pembimbing Akademik (DPA)</span>
+                </button>
+              </div>
+            </div>
+
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw4d2bbXLJNf8tQnvGtrFuPOrH0mnZW6Jd1WZWcK5-RWMHun5Eliw7uEe775dk3D-6l5fcVqZx4t4hhwQtfC61mJqKImPoTWtYcuZ_m5EJGNtupXeQRBDPVFhbZRwdlhArIFCNub7m7VreHWGt25EA_8BO8aK-FdHoECmyqYETXVdsQf1fAH_YIJxrxJ1Zsr2v9EpdEXfqtjRFbtVva13zGlwt6t7udXS7LeKn_KkkZQkyhpQ9NjI" alt="Foto Dr. Hendra Wijaya, M.Kom." class="w-9 h-9 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="5f5a701f51585e2c===../../images/dpa_dr_hendra.jpg">
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline">
+          <div class="flex flex-wrap items-center gap-gutter-md flex-1">
+            <!-- Search NIM/Nama -->
+            <div class="relative min-w-64 flex-1 max-w-sm">
+              <span class="material-symbols-outlined text-title-md text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Cari NIM atau Nama Mahasiswa..." aria-label="Cari NIM atau Nama Mahasiswa" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-on-surface font-body text-body-md focus:border-accent focus:ring-1 focus:ring-accent">
+            </div>
+
+            <!-- Filter Semester -->
+            <select aria-label="Filter Semester" class="rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="all">Semua Semester (1–8)</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3" selected>Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+
+          <!-- Filter Status Tabs -->
+          <div role="tablist" aria-label="Filter Status Validasi" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-DEFAULT bg-surface border border-outline">
+            <button type="button" role="tab" aria-selected="true" class="status-tab px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-md whitespace-nowrap">Menunggu Validasi Saya</button>
+            <button type="button" role="tab" aria-selected="false" class="status-tab px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:bg-surface-muted font-label text-label-md whitespace-nowrap">Disetujui</button>
+            <button type="button" role="tab" aria-selected="false" class="status-tab px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:bg-surface-muted font-label text-label-md whitespace-nowrap">Ditolak</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Split-Screen Content (Left 35% / Right 65% -> 4:8 grid) -->
+      <main class="p-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Pane (~35% / 4 cols): Submission Queue List -->
+        <section aria-label="Daftar Antrean Pengajuan" class="lg:col-span-4 flex flex-col gap-gutter-md">
+
+          <!-- Queue Card 1 (Actively Selected with Royal Blue Left Border Highlight) -->
+          <button type="button" aria-current="true" class="queue-card text-left w-full rounded-xl bg-primary-container border-y border-r border-outline border-l-4 border-l-accent p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nadia Kusuma Putri</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">25010012 • Ilmu Komunikasi</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums whitespace-nowrap">+3.00 Poin</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">
+              Lomba Karya Tulis Ilmiah Nasional 2026
+            </p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card text-on-primary-container border border-outline font-label text-label-sm">Sem 3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">10 Des 2026</span>
+            </div>
+          </button>
+
+          <!-- Queue Card 2 -->
+          <button type="button" class="queue-card text-left w-full rounded-xl bg-surface-card border border-outline p-gutter-lg flex flex-col gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rizky Pratama Putra</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">25010045 • Ilmu Komunikasi</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums whitespace-nowrap">+5.00 Poin</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Ketua Panitia Festival Media Kampus 2026
+            </p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sem 3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">09 Des 2026</span>
+            </div>
+          </button>
+
+          <!-- Queue Card 3 -->
+          <button type="button" class="queue-card text-left w-full rounded-xl bg-surface-card border border-outline p-gutter-lg flex flex-col gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aulia Rahmawati</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">24010118 • Ilmu Komunikasi</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums whitespace-nowrap">+2.50 Poin</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Pelatihan Jurnalistik &amp; Penulisan Berita Digital
+            </p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sem 5</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">08 Des 2026</span>
+            </div>
+          </button>
+
+          <!-- Queue Card 4 -->
+          <button type="button" class="queue-card text-left w-full rounded-xl bg-surface-card border border-outline p-gutter-lg flex flex-col gap-gutter-sm hover:border-accent transition-colors duration-state-change">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bagas Adi Nugroho</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">25010089 • Ilmu Komunikasi</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums whitespace-nowrap">+4.00 Poin</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Relawan Edukasi Literasi Digital Desa Binaan
+            </p>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sem 3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">07 Des 2026</span>
+            </div>
+          </button>
+
+        </section>
+
+        <!-- Right Pane (~65% / 8 cols): Verification Detail & Document Viewer -->
+        <section aria-label="Detail Verifikasi dan Bukti Dokumen" class="lg:col-span-8 bg-surface-card border border-outline rounded-xl overflow-hidden flex flex-col">
+
+          <!-- Top Student & Activity Header -->
+          <div class="p-gutter-xl border-b border-outline flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
+              <div class="flex items-center gap-gutter-lg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsifypXbIHZf5CDe9JhYlzytBCEjgCNEothcTVd4R-KFWQsdp-sFkWYS_80QkNhUVKZF_Qw0nJQSq1V2L1RfyClWn5hUcHQJF3Jh0VpwMOa7RZChi2FMl409xZ1iycwR9I8XxlvBWsckbgz_tBHoZG9DWgCpJJmJlfSV0MBLzBDpmKtUoh2JFaH8vR4aK_vmrGg7cMIJL09byzg4sChJM5ZuUdwU0ExCwhmU5OzFfO0drnCkPKg99zZo0" alt="Foto profil Nadia Kusuma Putri" class="w-14 h-14 rounded-xl object-cover border border-outline shrink-0" data-stitch-original-src="eb8b99da9f9cd248===../../images/avatar_mahasiswa.jpg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nadia Kusuma Putri</h2>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Semester 3</span>
+                  </div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">
+                    NIM 25010012 • Angkatan 2025/2026 • S1 Ilmu Komunikasi
+                  </p>
+                </div>
+              </div>
+
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-xl bg-primary-container border border-accent text-accent font-headline text-title-md tabular-nums whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+                <span>3.00 Poin</span>
+              </span>
+            </div>
+
+            <!-- Activity Title & Breadcrumb -->
+            <div class="p-gutter-lg rounded-lg bg-surface border border-outline flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">
+                Penalaran dan Keilmuan › Kegiatan Ilmiah Mahasiswa › Mengikuti Lomba LKTI › <strong>Tingkat Nasional</strong>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lomba Karya Tulis Ilmiah Nasional 2026</h3>
+            </div>
+
+            <!-- Horizontal 3-Step Approval Progress Bar (validasi_log) -->
+            <ol aria-label="Progres Validasi" class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+              <!-- Step 1: DPA -->
+              <li class="flex flex-col items-center text-center gap-gutter-xs">
+                <div class="w-full flex items-center">
+                  <span class="flex-1 h-0.5 bg-transparent" aria-hidden="true"></span>
+                  <div class="w-8 h-8 rounded-full bg-success-container text-on-success-container border border-success flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                  <span class="flex-1 h-0.5 bg-success" aria-hidden="true"></span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">1. DPA</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums">Disetujui (10 Des 2026)</span>
+              </li>
+
+              <!-- Step 2: Admin Kemahasiswaan -->
+              <li class="flex flex-col items-center text-center gap-gutter-xs">
+                <div class="w-full flex items-center">
+                  <span class="flex-1 h-0.5 bg-success" aria-hidden="true"></span>
+                  <div class="w-8 h-8 rounded-full bg-success-container text-on-success-container border border-success flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                  <span class="flex-1 h-0.5 bg-accent" aria-hidden="true"></span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">2. Admin Kemahasiswaan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container tabular-nums">Disetujui (11 Des 2026)</span>
+              </li>
+
+              <!-- Step 3: Kaprodi (Active) -->
+              <li class="flex flex-col items-center text-center gap-gutter-xs">
+                <div class="w-full flex items-center">
+                  <span class="flex-1 h-0.5 bg-accent" aria-hidden="true"></span>
+                  <div class="relative w-8 h-8 rounded-full bg-accent text-on-accent ring-4 ring-primary-container flex items-center justify-center shrink-0 font-label text-label-md tabular-nums">
+                    3
+                  </div>
+                  <span class="flex-1 h-0.5 bg-transparent" aria-hidden="true"></span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">3. Kaprodi</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Menunggu Validasi Anda</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Document Evidence Viewer (bukti_pengajuan) -->
+          <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div role="tablist" aria-label="Dokumen Bukti Pengajuan" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-DEFAULT bg-surface border border-outline">
+                <button type="button" role="tab" aria-selected="true" data-doc="cert" class="doc-tab px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-md whitespace-nowrap">1. Sertifikat (PDF)</button>
+                <button type="button" role="tab" aria-selected="false" data-doc="surat" class="doc-tab px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:bg-surface-muted font-label text-label-md whitespace-nowrap">2. Surat Tugas Fakultas (PDF)</button>
+                <button type="button" role="tab" aria-selected="false" data-doc="url" class="doc-tab px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:bg-surface-muted font-label text-label-md whitespace-nowrap">3. Link Berita (URL)</button>
+              </div>
+
+              <!-- Zoom & Download Controls -->
+              <div class="inline-flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Perkecil" class="w-8 h-8 rounded-DEFAULT border border-outline bg-surface text-on-surface flex items-center justify-center hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_out</span>
+                </button>
+                <span data-design-text-token="label-md" class="px-gutter-sm font-label text-label-md text-text-secondary tabular-nums">100%</span>
+                <button type="button" aria-label="Perbesar" class="w-8 h-8 rounded-DEFAULT border border-outline bg-surface text-on-surface flex items-center justify-center hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">zoom_in</span>
+                </button>
+                <button type="button" class="ml-gutter-xs inline-flex items-center gap-gutter-xs px-gutter-md h-8 rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                  <span>Unduh</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Embedded Document Preview Area -->
+            <div class="rounded-xl border border-outline bg-surface-muted p-gutter-xl flex items-center justify-center min-h-64">
+              <!-- Tab 1 Preview: Certificate PDF -->
+              <div id="preview-cert" class="w-full max-w-lg rounded-lg bg-surface-card border border-outline p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-sm">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase tracking-wider">Sertifikat Penghargaan Resmi</span>
+                <h4 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nadia Kusuma Putri (NIM 25010012)</h4>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+                  Telah berpartisipasi aktif sebagai <strong>Peserta</strong> dalam <strong>Lomba Karya Tulis Ilmiah Nasional 2026</strong> yang diselenggarakan oleh Kementerian Pendidikan Tinggi pada 18 November 2026.
+                </p>
+                <div class="w-full pt-gutter-md border-t border-outline flex items-center justify-between text-label-sm text-text-muted">
+                  <span>No: 042/LKTI-NAS/XI/2026</span>
+                  <span class="text-on-success-container font-semibold">Ditandatangani &amp; Berstempel</span>
+                </div>
+              </div>
+
+              <!-- Tab 2 Preview: Surat Tugas PDF -->
+              <div id="preview-surat" hidden class="w-full max-w-lg rounded-lg bg-surface-card border border-outline p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+                <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SURAT TUGAS DEKAN FAKULTAS</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted">ST-884/FIK/2026</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+                  Menugaskan mahasiswa Nadia Kusuma Putri (NIM 25010012) untuk mewakili Fakultas dalam ajang Lomba Karya Tulis Ilmiah Nasional 2026.
+                </p>
+              </div>
+
+              <!-- Tab 3 Preview: Link Berita URL -->
+              <div id="preview-url" hidden class="w-full max-w-lg rounded-lg bg-surface-card border border-outline p-gutter-xl flex flex-col gap-gutter-sm shadow-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase">Tautan Berita Resmi</span>
+                <p data-design-text-token="label-lg" class="font-label text-label-lg text-accent underline break-all">https://kemahasiswaan.univ.ac.id/berita/lkti-nasional-2026</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Artikel liputan resmi delegasi mahasiswa pada portal Kemahasiswaan Universitas.</p>
+              </div>
+            </div>
+
+            <!-- Collapsible Riwayat Log Validasi -->
+            <details class="rounded-xl border border-outline bg-surface p-gutter-lg" open>
+              <summary class="cursor-pointer font-label text-label-lg text-on-surface flex items-center justify-between">
+                <span>Riwayat Log Validasi (2 Catatan)</span>
+                <span class="material-symbols-outlined text-title-md text-text-muted" aria-hidden="true">expand_more</span>
+              </summary>
+              <ul class="mt-gutter-md pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+                <li class="flex items-center justify-between gap-gutter-md text-body-sm">
+                  <span class="text-on-surface"><strong>Dr. Hendra Wijaya, M.Kom.</strong> (DPA) — Menyetujui kelayakan akademik</span>
+                  <span class="font-mono text-mono-sm text-text-muted tabular-nums whitespace-nowrap">10 Des 2026, 09:15</span>
+                </li>
+                <li class="flex items-center justify-between gap-gutter-md text-body-sm">
+                  <span class="text-on-surface"><strong>Siti Aminah, S.Sos.</strong> (Admin Kemahasiswaan) — Berkas sertifikat &amp; surat tugas lengkap</span>
+                  <span class="font-mono text-mono-sm text-text-muted tabular-nums whitespace-nowrap">11 Des 2026, 14:30</span>
+                </li>
+              </ul>
+            </details>
+          </div>
+
+          <!-- Sticky Bottom Action Bar -->
+          <footer class="sticky bottom-0 z-10 bg-surface-card border-t border-outline px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+              Penolakan wajib menyertakan alasan tertulis untuk mahasiswa.
+            </span>
+
+            <div class="flex items-center gap-gutter-md">
+              <!-- Secondary Rose Outline Button -->
+              <button id="open-reject-modal" data-component-id="button-destructive-outline" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded-DEFAULT bg-surface-card text-error-text border border-error font-label text-label-lg hover:bg-error-container transition-colors duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                <span data-design-text-token="label-lg">Tolak Pengajuan</span>
+              </button>
+
+              <!-- Primary Emerald Button -->
+              <button data-component-id="button-approve" data-component-type="button" data-component-variant="success" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded-DEFAULT bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Setujui Pengajuan (+3.00 Poin)</span>
+              </button>
+            </div>
+          </footer>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Rejection Reason Modal (Hidden until Tolak Pengajuan is clicked) -->
+  <div id="reject-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reject-modal-title" class="fixed inset-0 z-50 bg-primary bg-opacity-50 flex items-center justify-center p-gutter-xl">
+    <div class="w-full max-w-md rounded-xl bg-surface-card border border-outline p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <h3 id="reject-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Alasan Penolakan (Wajib)</h3>
+        <button id="close-reject-modal" type="button" aria-label="Tutup modal" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-text-muted hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="reject-reason-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Catatan Perbaikan untuk Mahasiswa</label>
+        <textarea id="reject-reason-input" rows="4" required placeholder="Tuliskan alasan penolakan atau dokumen yang perlu diperbaiki..." class="w-full rounded-DEFAULT border border-outline bg-surface text-on-surface font-body text-body-md p-gutter-md focus:border-error focus:ring-1 focus:ring-error"></textarea>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-reject-modal" type="button" class="px-gutter-lg h-10 rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-label text-label-md hover:bg-surface-muted">Batal</button>
+        <button type="button" class="px-gutter-lg h-10 rounded-DEFAULT bg-error text-on-error font-label text-label-md hover:opacity-90">Konfirmasi Penolakan</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Role switcher dropdown
+      const roleBtn = document.getElementById('validator-role-btn');
+      const roleMenu = document.getElementById('validator-role-menu');
+      const roleLabel = document.getElementById('validator-role-label');
+      const roleOpts = document.querySelectorAll('.v-role-opt');
+
+      if (roleBtn && roleMenu) {
+        roleBtn.addEventListener('click', function () {
+          const isHidden = roleMenu.hasAttribute('hidden');
+          if (isHidden) {
+            roleMenu.removeAttribute('hidden');
+            roleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            roleMenu.setAttribute('hidden', '');
+            roleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+        roleOpts.forEach(function (opt) {
+          opt.addEventListener('click', function () {
+            if (roleLabel) roleLabel.textContent = opt.getAttribute('data-role');
+            roleMenu.setAttribute('hidden', '');
+            roleBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Document Evidence Viewer Tabs
+      const docTabs = document.querySelectorAll('.doc-tab');
+      const previews = {
+        cert: document.getElementById('preview-cert'),
+        surat: document.getElementById('preview-surat'),
+        url: document.getElementById('preview-url')
+      };
+      docTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const key = tab.getAttribute('data-doc');
+          docTabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-accent', active);
+            t.classList.toggle('text-on-accent', active);
+            t.classList.toggle('text-text-secondary', !active);
+          });
+          Object.keys(previews).forEach(function (k) {
+            if (previews[k]) {
+              if (k === key) previews[k].removeAttribute('hidden');
+              else previews[k].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Rejection Modal
+      const openModal = document.getElementById('open-reject-modal');
+      const closeModal = document.getElementById('close-reject-modal');
+      const cancelModal = document.getElementById('cancel-reject-modal');
+      const rejectModal = document.getElementById('reject-modal');
+      if (openModal && rejectModal) {
+        openModal.addEventListener('click', function () {
+          rejectModal.removeAttribute('hidden');
+        });
+      }
+      [closeModal, cancelModal].forEach(function (btn) {
+        if (btn && rejectModal) {
+          btn.addEventListener('click', function () {
+            rejectModal.setAttribute('hidden', '');
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

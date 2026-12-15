@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pengajuan Kredit Poin Mahasiswa — SIM-AKM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8543fc8742e46606===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#EEF0FF',
+        'on-accent-container': '#002A78',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F294A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F294A',
+        'surface-muted': '#EFF1F3',
+        'on-surface-muted': '#44474E',
+        'outline': '#E2E8F0',
+        'outline-strong': '#C4C6CF',
+        'text-secondary': '#44474E',
+        'text-muted': '#5B5E66',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#003824',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000A',
+        'error-text': '#B91A24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Left Sidebar (Identical Shell) -->
+    <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between p-gutter-xl border-r border-outline">
+      <div class="flex flex-col gap-section">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary tracking-tight">SIM-AKM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Sistem Kredit Poin</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navigasi Utama" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#ajukan-kegiatan" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Ajukan Kegiatan</span>
+          </a>
+
+          <a href="#riwayat-pengajuan" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Riwayat Pengajuan</span>
+          </a>
+
+          <a href="#katalog-rubrik" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Katalog Rubrik Poin</span>
+          </a>
+
+          <a href="#profil-dpa" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-lg">Profil &amp; DPA</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Student Info Card -->
+      <div class="rounded-xl bg-surface-card text-on-surface-card p-gutter-lg flex flex-col gap-gutter-sm border border-outline">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase">Mahasiswa Aktif</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Aktif</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nadia Kusuma Putri</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">NIM 25010012</p>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Prodi</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-right">S1 Teknik Informatika</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Angkatan</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">2025/2026</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header Bar (Consistent Shell) -->
+      <header class="sticky top-0 z-20 bg-surface-card border-b border-outline px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md flex-wrap">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface whitespace-nowrap">Form Pengajuan Kredit Poin Mahasiswa</h1>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md">Pedoman TA 2025/2026</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- Role Switcher Badge -->
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-md whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">switch_account</span>
+            <span data-design-text-token="label-md">Peran: Mahasiswa</span>
+          </div>
+
+          <!-- Notification Bell -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface-card text-on-surface border border-outline hover:bg-surface-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Notifikasi baru" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+
+          <!-- User Profile -->
+          <div class="pl-gutter-md border-l border-outline flex items-center gap-gutter-sm shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsifypXbIHZf5CDe9JhYlzytBCEjgCNEothcTVd4R-KFWQsdp-sFkWYS_80QkNhUVKZF_Qw0nJQSq1V2L1RfyClWn5hUcHQJF3Jh0VpwMOa7RZChi2FMl409xZ1iycwR9I8XxlvBWsckbgz_tBHoZG9DWgCpJJmJlfSV0MBLzBDpmKtUoh2JFaH8vR4aK_vmrGg7cMIJL09byzg4sChJM5ZuUdwU0ExCwhmU5OzFfO0drnCkPKg99zZo0" alt="Foto profil Nadia Kusuma Putri" class="w-9 h-9 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="eb8b99da9f9cd248===../../images/avatar_mahasiswa.jpg">
+            <div class="hidden xl:flex flex-col min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Nadia Kusuma</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums whitespace-nowrap">25010012</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Form Content (8:4 Asymmetric Grid) -->
+      <main class="p-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Main Form (8 Columns) -->
+        <form class="lg:col-span-8 flex flex-col gap-gutter-xl" onsubmit="return false;">
+
+          <!-- Section 1: Pilih Semester & Klasifikasi Kegiatan -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-lg">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Pilih Semester &amp; Klasifikasi Kegiatan</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+                Pilihan klasifikasi disaring otomatis berdasarkan Tahun Akademik 2025/2026 dan semester yang dipilih.
+              </p>
+            </header>
+
+            <!-- Visual Pill Selector for Semester (1 - 8) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Semester Pelaksanaan</span>
+              <div role="radiogroup" aria-label="Pilih Semester" class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 1" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 1</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 2" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 2</button>
+                <button type="button" role="radio" aria-checked="true" data-sem="Semester 3" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-accent bg-accent text-on-accent font-label text-label-md transition-colors duration-state-change whitespace-nowrap">Semester 3</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 4" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 4</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 5" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 5</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 6" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 6</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 7" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 7</button>
+                <button type="button" role="radio" aria-checked="false" data-sem="Semester 8" class="sem-pill px-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-text-secondary font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change whitespace-nowrap">Sem 8</button>
+              </div>
+            </div>
+
+            <!-- Chained Cascading Dropdowns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="unsur-select" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Unsur Kegiatan</label>
+                <select id="unsur-select" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+                  <option value="Penalaran dan Keilmuan" selected>Penalaran dan Keilmuan</option>
+                  <option value="Organisasi dan Kepemimpinan">Organisasi dan Kepemimpinan</option>
+                  <option value="Minat, Bakat, dan Kegemaran">Minat, Bakat, dan Kegemaran</option>
+                  <option value="Pengabdian kepada Masyarakat">Pengabdian kepada Masyarakat</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="subunsur-select" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sub Unsur</label>
+                <select id="subunsur-select" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+                  <option value="Kegiatan Ilmiah Mahasiswa" selected>Kegiatan Ilmiah Mahasiswa</option>
+                  <option value="Publikasi &amp; Karya Tulis">Publikasi &amp; Karya Tulis</option>
+                  <option value="Seminar &amp; Lokakarya Akademik">Seminar &amp; Lokakarya Akademik</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="kegiatan-select" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nama Kegiatan</label>
+                <select id="kegiatan-select" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+                  <option value="Mengikuti Lomba LKTI / Esai Ilmiah" selected>Mengikuti Lomba LKTI / Esai Ilmiah</option>
+                  <option value="Menjadi Pemakalah Seminar Ilmiah">Menjadi Pemakalah Seminar Ilmiah</option>
+                  <option value="Mengikuti Program Kreativitas Mahasiswa (PKM)">Mengikuti Program Kreativitas Mahasiswa (PKM)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="rubrik-select" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rubrik Poin (Tingkat &amp; Peran/Capaian)</label>
+                <select id="rubrik-select" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+                  <option value="3.00" data-tingkat="Nasional" data-peran="Peserta" selected>Tingkat Nasional - Peserta (3.00 Poin)</option>
+                  <option value="5.00" data-tingkat="Nasional" data-peran="Juara 1 / Finalis">Tingkat Nasional - Finalis / Juara (5.00 Poin)</option>
+                  <option value="2.00" data-tingkat="Regional" data-peran="Peserta">Tingkat Regional - Peserta (2.00 Poin)</option>
+                  <option value="4.50" data-tingkat="Internasional" data-peran="Peserta">Tingkat Internasional - Peserta (4.50 Poin)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Detail Pelaksanaan Acara -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-lg">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2. Detail Pelaksanaan Acara</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+                Lengkapi nama kegiatan sesuai yang tertera pada sertifikat atau surat tugas resmi.
+              </p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="nama-acara" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nama Acara Spesifik</label>
+                <input id="nama-acara" type="text" value="Lomba Karya Tulis Ilmiah Nasional 2026" placeholder="cth. Lomba Karya Tulis Ilmiah Nasional 2026" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tanggal-kegiatan" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tanggal Kegiatan</label>
+                <input id="tanggal-kegiatan" type="date" value="2026-11-18" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm tabular-nums focus:border-accent focus:ring-1 focus:ring-accent">
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Unggah Bukti Dokumen (Dinamis sesuai Rubrik) -->
+          <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface-card border border-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-xl">
+            <header class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-lg">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3. Unggah Bukti Dokumen (Dinamis sesuai Rubrik)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">
+                Unggah dokumen pendukung yang sah dan terbaca jelas untuk proses verifikasi DPA, Admin, dan Kaprodi.
+              </p>
+            </header>
+
+            <!-- Info Banner -->
+            <div role="note" class="rounded-lg bg-primary-container border border-accent p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-accent shrink-0" aria-hidden="true">info</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">
+                Persyaratan dokumen di bawah ini dimuat otomatis berdasarkan rubrik <strong>Tingkat Nasional - Peserta</strong>. Dokumen berlabel <strong>Wajib</strong> harus dilengkapi sebelum pengajuan dikirim ke DPA.
+              </p>
+            </div>
+
+            <!-- 3 Dynamic Upload Cards -->
+            <div class="flex flex-col gap-gutter-lg">
+
+              <!-- Doc 1: Sertifikat Kegiatan (Wajib - Uploaded Preview) -->
+              <div class="rounded-xl border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">description</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">1. Sertifikat Kegiatan</span>
+                  </div>
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Wajib</span>
+                </div>
+
+                <!-- Uploaded File Preview -->
+                <div class="rounded-lg bg-surface-card border border-success p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-md min-w-0">
+                    <div class="w-10 h-10 rounded-DEFAULT bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">sertifikat_lkti.pdf - 1.2 MB</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Berhasil diunggah • Siap diverifikasi</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-gutter-sm shrink-0">
+                    <button type="button" class="px-gutter-md py-gutter-xs rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-sm hover:bg-surface-muted transition-colors duration-state-change">Ganti File</button>
+                    <button type="button" aria-label="Hapus file sertifikat_lkti.pdf" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-error-text hover:bg-error-container transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Doc 2: Surat Tugas dari Fakultas (Wajib - Empty Dropzone) -->
+              <div class="rounded-xl border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">assignment</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. Surat Tugas dari Fakultas</span>
+                  </div>
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">Wajib</span>
+                </div>
+
+                <!-- Empty Drag & Drop Zone -->
+                <label class="rounded-lg border-2 border-dashed border-outline-strong bg-surface-card p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer hover:border-accent transition-colors duration-state-change">
+                  <input type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
+                  <div class="w-10 h-10 rounded-full bg-primary-container text-accent flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Seret &amp; lepas file di sini, atau <span class="text-accent underline">pilih berkas</span></span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Format PDF/JPG maks. 5MB</span>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Doc 3: Foto / Link Berita Kegiatan (Opsional - Segmented Toggle) -->
+              <div class="rounded-xl border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-text-secondary" aria-hidden="true">link</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">3. Foto / Link Berita Kegiatan</span>
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm">Opsional</span>
+                  </div>
+
+                  <!-- Segmented Toggle Switch -->
+                  <div role="tablist" aria-label="Metode bukti dokumentasi" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-DEFAULT bg-surface-card border border-outline">
+                    <button type="button" role="tab" aria-selected="false" data-mode="file" class="doc-mode-btn px-gutter-md py-gutter-xs rounded-sm text-text-secondary hover:bg-surface-muted font-label text-label-sm transition-colors duration-state-change">Upload File</button>
+                    <button type="button" role="tab" aria-selected="true" data-mode="url" class="doc-mode-btn px-gutter-md py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-sm transition-colors duration-state-change">Input URL Link</button>
+                  </div>
+                </div>
+
+                <!-- URL Input Panel (Active) -->
+                <div id="doc-url-panel" class="flex flex-col gap-gutter-xs">
+                  <label for="berita-url" data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Tautan Publikasi / Berita Resmi</label>
+                  <input id="berita-url" type="url" value="https://kemahasiswaan.univ.ac.id/berita/lkti-nasional-2026" placeholder="https://..." class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+                </div>
+
+                <!-- File Upload Panel (Hidden by default) -->
+                <div id="doc-file-panel" hidden>
+                  <label class="rounded-lg border-2 border-dashed border-outline-strong bg-surface-card p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-xs cursor-pointer hover:border-accent transition-colors duration-state-change">
+                    <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="sr-only">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Unggah foto dokumentasi kegiatan (JPG/PNG maks. 5MB)</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </form>
+
+        <!-- Right Sticky Summary Card (4 Columns) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card text-on-surface-card border border-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-xl">
+            <header class="border-b border-outline pb-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Ringkasan Pengajuan</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Periksa rincian klasifikasi sebelum dikirim</p>
+            </header>
+
+            <!-- Selected Hierarchy Path -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase">Jalur Klasifikasi</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface leading-relaxed">
+                  Penalaran dan Keilmuan › Kegiatan Ilmiah Mahasiswa › <strong>Mengikuti Lomba LKTI / Esai Ilmiah</strong>
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Semester</span>
+                  <span id="summary-semester" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Semester 3</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Tingkat</span>
+                  <span id="summary-tingkat" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nasional</span>
+                </div>
+                <div class="col-span-2 flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Peran / Capaian</span>
+                  <span id="summary-peran" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Peserta</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prominent Blue Highlight Box -->
+            <div class="rounded-xl bg-primary-container border border-accent p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Bobot Poin Rubrik</span>
+                <span data-design-text-token="headline-lg" id="summary-points" class="font-headline text-headline-lg text-accent tabular-nums">3.00 Poin</span>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+              </div>
+            </div>
+
+            <!-- Document Completeness Checklist -->
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kelengkapan Dokumen</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-accent tabular-nums">2/3 Dokumen Terpenuhi</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-center gap-gutter-sm text-body-sm text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span>Sertifikat Kegiatan (Wajib)</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-body-sm text-error-text">
+                  <span class="material-symbols-outlined text-title-md text-error-text" aria-hidden="true">radio_button_unchecked</span>
+                  <span>Surat Tugas dari Fakultas (Wajib)</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-body-sm text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  <span>Foto / Link Berita (Opsional)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <footer class="pt-gutter-md border-t border-outline flex flex-col gap-gutter-sm">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm h-11 px-gutter-lg rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Kirim Pengajuan ke DPA</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center h-10 px-gutter-lg rounded-DEFAULT bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Batal</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Semester pill selector
+      const semPills = document.querySelectorAll('.sem-pill');
+      const summarySemester = document.getElementById('summary-semester');
+      semPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          semPills.forEach(function (p) {
+            const active = p === pill;
+            p.setAttribute('aria-checked', active ? 'true' : 'false');
+            p.classList.toggle('bg-accent', active);
+            p.classList.toggle('text-on-accent', active);
+            p.classList.toggle('border-accent', active);
+            p.classList.toggle('bg-surface', !active);
+            p.classList.toggle('text-text-secondary', !active);
+            p.classList.toggle('border-outline', !active);
+          });
+          if (summarySemester) {
+            summarySemester.textContent = pill.getAttribute('data-sem');
+          }
+        });
+      });
+
+      // Rubric select updates summary points
+      const rubrikSelect = document.getElementById('rubrik-select');
+      const summaryPoints = document.getElementById('summary-points');
+      const summaryTingkat = document.getElementById('summary-tingkat');
+      const summaryPeran = document.getElementById('summary-peran');
+      if (rubrikSelect) {
+        rubrikSelect.addEventListener('change', function () {
+          const opt = rubrikSelect.options[rubrikSelect.selectedIndex];
+          if (summaryPoints) summaryPoints.textContent = opt.value + ' Poin';
+          if (summaryTingkat) summaryTingkat.textContent = opt.getAttribute('data-tingkat') || 'Nasional';
+          if (summaryPeran) summaryPeran.textContent = opt.getAttribute('data-peran') || 'Peserta';
+        });
+      }
+
+      // Segmented toggle for Doc 3 (Upload File vs Input URL Link)
+      const docModeBtns = document.querySelectorAll('.doc-mode-btn');
+      const urlPanel = document.getElementById('doc-url-panel');
+      const filePanel = document.getElementById('doc-file-panel');
+      docModeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const mode = btn.getAttribute('data-mode');
+          docModeBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-accent', active);
+            b.classList.toggle('text-on-accent', active);
+            b.classList.toggle('text-text-secondary', !active);
+          });
+          if (mode === 'url') {
+            if (urlPanel) urlPanel.removeAttribute('hidden');
+            if (filePanel) filePanel.setAttribute('hidden', '');
+          } else {
+            if (filePanel) filePanel.removeAttribute('hidden');
+            if (urlPanel) urlPanel.setAttribute('hidden', '');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Pengguna &amp; Hak Akses — SIM-AKM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8543fc8742e46606===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#0F294A',
+        'accent': '#2563EB',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#EEF0FF',
+        'on-accent-container': '#002A78',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F294A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F294A',
+        'surface-muted': '#EFF1F3',
+        'on-surface-muted': '#44474E',
+        'outline': '#E2E8F0',
+        'outline-strong': '#C4C6CF',
+        'text-secondary': '#44474E',
+        'text-muted': '#5B5E66',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#003824',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#68000A',
+        'error-text': '#B91A24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex bg-surface">
+
+    <!-- Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-screen bg-primary text-on-primary flex flex-col justify-between p-gutter-xl border-r border-outline">
+      <div class="flex flex-col gap-section">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary tracking-tight">SIM-AKM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Portal Admin Sistem</span>
+          </div>
+        </div>
+
+        <!-- Admin Navigation -->
+        <nav aria-label="Navigasi Admin" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#master-rubrik" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Master Rubrik Poin</span>
+          </a>
+
+          <a href="#manajemen-pengguna" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">Manajemen Pengguna</span>
+          </a>
+
+          <a href="#antrean-validasi" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded-DEFAULT text-primary-container hover:bg-surface-card hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Antrean Validasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Admin Card -->
+      <div class="rounded-xl bg-surface-card text-on-surface-card p-gutter-lg flex flex-col gap-gutter-sm border border-outline">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted uppercase">Administrator</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Aktif</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Siti Aminah, S.Sos.</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">NIP 198804122015</p>
+        </div>
+        <div class="pt-gutter-sm border-t border-outline flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Unit</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kemahasiswaan</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Header & Filter Bar -->
+      <header class="bg-surface-card border-b border-outline px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Manajemen Pengguna &amp; Hak Akses</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-muted">Kelola akun sivitas akademika, penugasan multi-peran (DPA, Kaprodi, Admin), dan cakupan prodi.</p>
+          </div>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-lg rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg hover:bg-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Tambah Pengguna</span>
+          </button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline">
+          <div class="flex flex-wrap items-center gap-gutter-md flex-1">
+            <div class="relative min-w-64 flex-1 max-w-xs">
+              <span class="material-symbols-outlined text-title-md text-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Cari nama atau username..." aria-label="Cari nama atau username" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-DEFAULT border border-outline bg-surface text-on-surface font-body text-body-md focus:border-accent focus:ring-1 focus:ring-accent">
+            </div>
+
+            <select aria-label="Filter Fakultas" class="rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="all">Semua Fakultas</option>
+              <option value="fsh">Fakultas Syariah &amp; Hukum (FSH)</option>
+              <option value="fik">Fakultas Ilmu Komunikasi</option>
+              <option value="fti">Fakultas Teknologi Informasi</option>
+            </select>
+
+            <select aria-label="Filter Prodi" class="rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="all">Semua Prodi</option>
+              <option value="hukum">Prodi Hukum</option>
+              <option value="ilkom">Prodi Ilmu Komunikasi</option>
+              <option value="ti">Prodi Teknik Informatika</option>
+            </select>
+
+            <select aria-label="Filter Role" class="rounded-DEFAULT border border-outline bg-surface text-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-accent focus:ring-1 focus:ring-accent">
+              <option value="all">Semua Role</option>
+              <option value="mahasiswa">Mahasiswa</option>
+              <option value="dpa">DPA</option>
+              <option value="admin">Admin Kemahasiswaan</option>
+              <option value="kaprodi">Kaprodi</option>
+            </select>
+          </div>
+
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <input type="checkbox" class="rounded text-accent focus:ring-accent">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary whitespace-nowrap">Tampilkan Data Nonaktif</span>
+          </label>
+        </div>
+      </header>
+
+      <!-- Main Data Table Card -->
+      <main class="p-page-margin">
+        <section class="bg-surface-card border border-outline rounded-xl overflow-hidden">
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-md text-text-secondary">Pengguna</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-text-secondary">Role &amp; Scope Prodi</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-text-secondary">Status Akun</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md text-text-secondary">Terakhir Diubah</th>
+                  <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-md text-text-secondary text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+
+                <!-- Row 1: Dr. Budi Santoso, M.Pd. (Multi-Role DPA + Kaprodi) -->
+                <tr class="bg-primary-container">
+                  <td class="px-gutter-xl py-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw4d2bbXLJNf8tQnvGtrFuPOrH0mnZW6Jd1WZWcK5-RWMHun5Eliw7uEe775dk3D-6l5fcVqZx4t4hhwQtfC61mJqKImPoTWtYcuZ_m5EJGNtupXeQRBDPVFhbZRwdlhArIFCNub7m7VreHWGt25EA_8BO8aK-FdHoECmyqYETXVdsQf1fAH_YIJxrxJ1Zsr2v9EpdEXfqtjRFbtVva13zGlwt6t7udXS7LeKn_KkkZQkyhpQ9NjI" alt="Foto Dr. Budi Santoso, M.Pd." class="w-10 h-10 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="5f5a701f51585e2c===../../images/dpa_dr_hendra.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dr. Budi Santoso, M.Pd.</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">NIDN 0415097501</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-accent text-accent font-label text-label-sm whitespace-nowrap">DPA - Prodi Hukum</span>
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm whitespace-nowrap">Kaprodi - Prodi Hukum</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>Aktif</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">11 Des 2026, 16:40</td>
+                  <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                    <button type="button" class="open-drawer-btn inline-flex items-center gap-gutter-xs px-gutter-md h-8 rounded-DEFAULT bg-surface-card border border-accent text-accent font-label text-label-sm hover:bg-accent-container mr-gutter-xs">Atur Role</button>
+                    <button type="button" aria-label="Edit pengguna" class="w-8 h-8 rounded-DEFAULT text-text-secondary hover:bg-surface-card inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Nonaktifkan pengguna" class="w-8 h-8 rounded-DEFAULT text-error-text hover:bg-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Siti Aminah, S.Sos. (Admin Kemahasiswaan - Fakultas FSH) -->
+                <tr class="hover:bg-surface">
+                  <td class="px-gutter-xl py-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center font-label text-label-md shrink-0">SA</div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Siti Aminah, S.Sos.</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">NIP 198804122015</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <span class="px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Admin Kemahasiswaan - Fakultas FSH</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>Aktif</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">10 Des 2026, 11:20</td>
+                  <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                    <button type="button" class="open-drawer-btn inline-flex items-center gap-gutter-xs px-gutter-md h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-sm hover:bg-surface-muted mr-gutter-xs">Atur Role</button>
+                    <button type="button" aria-label="Edit pengguna" class="w-8 h-8 rounded-DEFAULT text-text-secondary hover:bg-surface-muted inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Nonaktifkan pengguna" class="w-8 h-8 rounded-DEFAULT text-error-text hover:bg-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Nadia Kusuma Putri (Mahasiswa) -->
+                <tr class="hover:bg-surface">
+                  <td class="px-gutter-xl py-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsifypXbIHZf5CDe9JhYlzytBCEjgCNEothcTVd4R-KFWQsdp-sFkWYS_80QkNhUVKZF_Qw0nJQSq1V2L1RfyClWn5hUcHQJF3Jh0VpwMOa7RZChi2FMl409xZ1iycwR9I8XxlvBWsckbgz_tBHoZG9DWgCpJJmJlfSV0MBLzBDpmKtUoh2JFaH8vR4aK_vmrGg7cMIJL09byzg4sChJM5ZuUdwU0ExCwhmU5OzFfO0drnCkPKg99zZo0" alt="Foto Nadia Kusuma Putri" class="w-10 h-10 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="eb8b99da9f9cd248===../../images/avatar_mahasiswa.jpg">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nadia Kusuma Putri</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">NIM 25010012</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap">Mahasiswa - S1 Teknik Informatika</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span>Aktif</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">05 Des 2026, 09:05</td>
+                  <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                    <button type="button" class="open-drawer-btn inline-flex items-center gap-gutter-xs px-gutter-md h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-sm hover:bg-surface-muted mr-gutter-xs">Atur Role</button>
+                    <button type="button" aria-label="Edit pengguna" class="w-8 h-8 rounded-DEFAULT text-text-secondary hover:bg-surface-muted inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Nonaktifkan pengguna" class="w-8 h-8 rounded-DEFAULT text-error-text hover:bg-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Nonaktif sample -->
+                <tr class="hover:bg-surface">
+                  <td class="px-gutter-xl py-gutter-lg">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="w-10 h-10 rounded-full bg-surface-muted text-text-muted flex items-center justify-center font-label text-label-md shrink-0">AR</div>
+                      <div class="flex flex-col">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ahmad Rasyid, M.Si.</span>
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">NIDN 0408118204</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm whitespace-nowrap">DPA - Prodi Ilmu Komunikasi</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg">
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-muted text-text-muted font-label text-label-sm whitespace-nowrap">Nonaktif</span>
+                  </td>
+                  <td class="px-gutter-lg py-gutter-lg font-mono text-mono-sm text-text-secondary tabular-nums whitespace-nowrap">21 Nov 2026, 15:12</td>
+                  <td class="px-gutter-xl py-gutter-lg text-right whitespace-nowrap">
+                    <button type="button" class="open-drawer-btn inline-flex items-center gap-gutter-xs px-gutter-md h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-sm hover:bg-surface-muted mr-gutter-xs">Atur Role</button>
+                    <button type="button" aria-label="Edit pengguna" class="w-8 h-8 rounded-DEFAULT text-text-secondary hover:bg-surface-muted inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span></button>
+                    <button type="button" aria-label="Nonaktifkan pengguna" class="w-8 h-8 rounded-DEFAULT text-error-text hover:bg-error-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span></button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Side Drawer Overlay (Open on the right side for editing a user) -->
+  <div id="role-drawer-backdrop" class="fixed inset-0 z-40 bg-primary bg-opacity-30 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-md min-h-screen bg-surface-card border-l border-outline shadow-sm flex flex-col justify-between">
+      <div class="flex flex-col">
+        <!-- Drawer Header -->
+        <header class="p-gutter-xl border-b border-outline flex items-center justify-between gap-gutter-md">
+          <h2 id="drawer-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Atur Multi-Role &amp; Scope Prodi</h2>
+          <button id="close-drawer-btn" type="button" aria-label="Tutup panel" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-text-muted hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- User Summary Header -->
+        <div class="p-gutter-xl bg-surface border-b border-outline flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw4d2bbXLJNf8tQnvGtrFuPOrH0mnZW6Jd1WZWcK5-RWMHun5Eliw7uEe775dk3D-6l5fcVqZx4t4hhwQtfC61mJqKImPoTWtYcuZ_m5EJGNtupXeQRBDPVFhbZRwdlhArIFCNub7m7VreHWGt25EA_8BO8aK-FdHoECmyqYETXVdsQf1fAH_YIJxrxJ1Zsr2v9EpdEXfqtjRFbtVva13zGlwt6t7udXS7LeKn_KkkZQkyhpQ9NjI" alt="Foto Dr. Budi Santoso, M.Pd." class="w-12 h-12 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="5f5a701f51585e2c===../../images/dpa_dr_hendra.jpg">
+          <div class="flex flex-col">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dr. Budi Santoso, M.Pd.</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">NIDN 0415097501 • budi.santoso@univ.ac.id</p>
+          </div>
+        </div>
+
+        <!-- Dynamic List of Assigned Roles (user_roles) -->
+        <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary uppercase">Daftar Penugasan Jabatan</span>
+
+          <!-- Role Row 1: DPA -->
+          <div class="rounded-xl border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jabatan 1</span>
+              <div class="flex items-center gap-gutter-sm">
+                <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Aktif</span>
+                  <input type="checkbox" checked class="rounded text-success focus:ring-success">
+                </label>
+                <button type="button" aria-label="Hapus role" class="w-7 h-7 rounded-DEFAULT text-error-text hover:bg-error-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <select aria-label="Pilih Role 1" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-label text-label-md px-gutter-md py-gutter-sm">
+                <option value="DPA" selected>DPA</option>
+                <option value="Kaprodi">Kaprodi</option>
+                <option value="Admin Kemahasiswaan">Admin Kemahasiswaan</option>
+              </select>
+              <select aria-label="Pilih Scope Prodi 1" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm">
+                <option value="Prodi Ilmu Komunikasi" selected>Prodi Ilmu Komunikasi</option>
+                <option value="Prodi Hukum">Prodi Hukum</option>
+                <option value="Prodi Teknik Informatika">Prodi Teknik Informatika</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Role Row 2: Kaprodi -->
+          <div class="rounded-xl border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jabatan 2</span>
+              <div class="flex items-center gap-gutter-sm">
+                <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-success-container">Aktif</span>
+                  <input type="checkbox" checked class="rounded text-success focus:ring-success">
+                </label>
+                <button type="button" aria-label="Hapus role" class="w-7 h-7 rounded-DEFAULT text-error-text hover:bg-error-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <select aria-label="Pilih Role 2" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-label text-label-md px-gutter-md py-gutter-sm">
+                <option value="DPA">DPA</option>
+                <option value="Kaprodi" selected>Kaprodi</option>
+                <option value="Admin Kemahasiswaan">Admin Kemahasiswaan</option>
+              </select>
+              <select aria-label="Pilih Scope Prodi 2" class="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm">
+                <option value="Prodi Ilmu Komunikasi" selected>Prodi Ilmu Komunikasi</option>
+                <option value="Prodi Hukum">Prodi Hukum</option>
+                <option value="Prodi Teknik Informatika">Prodi Teknik Informatika</option>
+              </select>
+            </div>
+          </div>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded-DEFAULT bg-surface-card text-on-surface border border-outline font-label text-label-md hover:bg-surface-muted transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-accent" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md">Tambah Jabatan / Role Lain</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <footer class="p-gutter-xl border-t border-outline bg-surface flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-drawer-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-10 px-gutter-lg rounded-DEFAULT bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-muted transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Batal</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-10 px-gutter-lg rounded-DEFAULT bg-accent text-on-accent font-label text-label-lg hover:bg-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById('role-drawer-backdrop');
+      const closeBtn = document.getElementById('close-drawer-btn');
+      const cancelBtn = document.getElementById('cancel-drawer-btn');
+      const openBtns = document.querySelectorAll('.open-drawer-btn');
+
+      [closeBtn, cancelBtn].forEach(function (btn) {
+        if (btn && backdrop) {
+          btn.addEventListener('click', function () {
+            backdrop.setAttribute('hidden', '');
+          });
+        }
+      });
+
+      openBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (backdrop) backdrop.removeAttribute('hidden');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
