@@ -828,7 +828,7 @@ export const ProfilDpaScreen: React.FC = () => {
             <div className="col-span-2">
               <dt className="font-label text-label-sm text-text-muted">Alur Pengesahan Kredit Poin</dt>
               <dd className="font-body text-body-sm text-on-surface">
-                1. DPA ({mhs?.dpa?.nama_lengkap || 'Dosen Wali'}) → 2. Admin Kemahasiswaan FSH → 3. Kaprodi {mhs?.nama_prodi || ''}
+                1. DPA ({mhs?.dpa?.nama_lengkap || 'Dosen Wali'}) → 2. Admin Kemahasiswaan → 3. Kaprodi {mhs?.nama_prodi || ''}
               </dd>
             </div>
           </dl>

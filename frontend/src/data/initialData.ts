@@ -1185,7 +1185,7 @@ export const INITIAL_USERS: UserAccount[] = [
     identifierLabel: 'NIP',
     identifier: '198804122015',
     email: 'siti.aminah@univ.ac.id',
-    fakultas: 'Fakultas Syariah & Hukum (FSH)',
+    fakultas: 'Fakultas Syariah & Hukum',
     prodiUtama: 'Kemahasiswaan',
     aktif: true,
     terakhirDiubah: '10 Des 2026, 11:20',
@@ -1193,7 +1193,7 @@ export const INITIAL_USERS: UserAccount[] = [
       {
         id: 'r-2-1',
         role: 'Admin Kemahasiswaan',
-        scopeProdi: 'Fakultas FSH',
+        scopeProdi: 'Kemahasiswaan',
         aktif: true,
       },
     ],

@@ -261,7 +261,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                 <div className="flex items-center justify-between gap-gutter-sm">
                   <span className="font-body text-body-sm text-text-muted">Scope</span>
                   <span className="font-label text-label-md text-on-surface text-right">
-                    {activeRole?.nama_prodi || 'Fakultas FSH'}
+                    {activeRole?.nama_prodi || 'Pilih Program Studi'}
                   </span>
                 </div>
               )}

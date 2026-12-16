@@ -130,10 +130,16 @@ class AdminUserListCreateView(APIView):
                 user.save()
 
                 if role_id:
+                    role_obj = Role.objects.filter(role_id=role_id).first()
+                    effective_prodi_id = (
+                        None
+                        if (role_obj and role_obj.nama_role == 'admin_master')
+                        else prodi_id
+                    )
                     UserRole.objects.create(
                         user=user,
                         role_id=role_id,
-                        prodi_id=prodi_id
+                        prodi_id=effective_prodi_id
                     )
 
                 if isinstance(mahasiswa_data, dict):
@@ -265,12 +271,16 @@ class AdminUserRoleManageView(APIView):
 
         try:
             user = User.all_objects.get(user_id=user_id)
-        except User.DoesNotExist:
-            return Response({'detail': 'Pengguna tidak ditemukan.'}, status=status.HTTP_404_NOT_FOUND)
+            role_obj = Role.objects.get(role_id=role_id)
+        except (User.DoesNotExist, Role.DoesNotExist):
+            return Response({'detail': 'Pengguna atau role tidak ditemukan.'}, status=status.HTTP_404_NOT_FOUND)
+
+        if role_obj.nama_role == 'admin_master':
+            prodi_id = None
 
         ur, created = UserRole.all_objects.get_or_create(
             user=user,
-            role_id=role_id,
+            role=role_obj,
             prodi_id=prodi_id,
             defaults={'status': 'aktif', 'is_on_delete': False}
         )

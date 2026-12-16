@@ -1,16 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
-const QUICK_ACCOUNTS = [
-  { label: 'Mhs Ilkom (25010001)', user: '25010001' },
-  { label: 'Mhs Hukum (24010002)', user: '24010002' },
-  { label: 'DPA Ilkom (07100101)', user: '07100101' },
-  { label: 'Kaprodi Ilkom (07100103)', user: '07100103' },
-  { label: 'DPA+Kaprodi Hukum (07100102)', user: '07100102' },
-  { label: 'Admin Kemahasiswaan (admin_fsh)', user: 'admin_fsh' },
-  { label: 'Admin Master (admin_master)', user: 'admin_master' },
-];
-
 export const LoginScreen: React.FC = () => {
   const { login } = useAuth();
   const [username, setUsername] = useState('');
@@ -28,17 +18,11 @@ export const LoginScreen: React.FC = () => {
     } catch (err: any) {
       const msg =
         err?.response?.data?.detail ||
-        'Gagal masuk. Periksa kembali NIM/NIDN dan kata sandi Anda.';
+        'Gagal masuk. Periksa kembali Username/NIM/NIDN dan kata sandi Anda.';
       setError(msg);
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const fillDemoAccount = (demoUser: string) => {
-    setUsername(demoUser);
-    setPassword('sikma123');
-    setError(null);
   };
 
   return (
@@ -88,7 +72,7 @@ export const LoginScreen: React.FC = () => {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Contoh: 25010001 atau 07100102"
+              placeholder="Masukkan username, NIM, atau NIDN"
               className="w-full px-gutter-md py-gutter-md rounded-DEFAULT border border-outline bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-accent"
             />
           </div>
@@ -119,25 +103,6 @@ export const LoginScreen: React.FC = () => {
             </span>
             <span>{submitting ? 'Memverifikasi...' : 'Masuk'}</span>
           </button>
-
-          {/* Info Akun Uji (5 Role Atomik — klik untuk isi otomatis) */}
-          <div className="pt-gutter-md border-t border-outline flex flex-col gap-gutter-xs">
-            <p className="font-label text-label-sm uppercase text-text-muted">
-              Akun Uji Lokal (sandi: sikma123 — klik untuk isi)
-            </p>
-            <div className="flex flex-wrap gap-1.5 mt-1">
-              {QUICK_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.user}
-                  type="button"
-                  onClick={() => fillDemoAccount(acc.user)}
-                  className="px-2 py-1 rounded-DEFAULT border border-outline bg-surface hover:bg-primary-container hover:border-accent font-mono text-mono-sm text-on-surface transition-colors"
-                >
-                  {acc.label}
-                </button>
-              ))}
-            </div>
-          </div>
         </form>
       </div>
     </div>

@@ -192,6 +192,14 @@ export const ManajemenPenggunaScreen: React.FC = () => {
     return rolesMeta.find((r) => r.role_id === formRoleId)?.nama_role || '';
   }, [rolesMeta, formRoleId]);
 
+  const isMasterForm = selectedRoleName === 'admin_master';
+
+  const selectedDrawerRoleName = useMemo(() => {
+    return rolesMeta.find((r) => r.role_id === addRoleId)?.nama_role || '';
+  }, [rolesMeta, addRoleId]);
+
+  const isDrawerMasterRole = selectedDrawerRoleName === 'admin_master';
+
   const isMahasiswaForm = editingUser
     ? editingUser.roles.some((r) => r.role_name === 'mahasiswa') || Boolean(editingUser.mahasiswa_info)
     : selectedRoleName === 'mahasiswa';
@@ -271,7 +279,7 @@ export const ManajemenPenggunaScreen: React.FC = () => {
           nama_lengkap: formNama.trim(),
           password: formPassword.trim() || 'sikma123',
           role_id: formRoleId || null,
-          prodi_id: formProdiId ? Number(formProdiId) : null,
+          prodi_id: isMasterForm ? null : formProdiId ? Number(formProdiId) : null,
           mahasiswa_profile: mahasiswaPayload,
         });
         pushToast('Pengguna baru berhasil ditambahkan.', 'success');
@@ -304,7 +312,7 @@ export const ManajemenPenggunaScreen: React.FC = () => {
     try {
       const res = await api.post<UserProfile>(`/auth/admin/users/${drawerUser.user_id}/roles/`, {
         role_id: addRoleId,
-        prodi_id: addProdiId ? Number(addProdiId) : null,
+        prodi_id: isDrawerMasterRole ? null : addProdiId ? Number(addProdiId) : null,
       });
       setUsers((prev) => prev.map((u) => (u.user_id === drawerUser.user_id ? res.data : u)));
       pushToast('Jabatan / role berhasil ditambahkan.', 'success');
@@ -684,8 +692,11 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                                     key={r.user_role_id}
                                     className={`px-gutter-md py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap ${chipClass}`}
                                   >
-                                    {ROLE_DISPLAY[r.role_name] || r.role_name} -{' '}
-                                    {r.nama_prodi || 'Fakultas FSH'}
+                                    {r.role_name === 'admin_master'
+                                      ? 'Admin Master'
+                                      : `${ROLE_DISPLAY[r.role_name] || r.role_name} - ${
+                                          r.nama_prodi || 'Semua Prodi'
+                                        }`}
                                   </span>
                                 );
                               })}
@@ -1080,7 +1091,10 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                         {ROLE_DISPLAY[r.role_name] || r.role_name}
                       </span>
                       <span className="font-body text-body-sm text-text-muted">
-                        Scope: {r.nama_prodi || 'Fakultas FSH (Lintas Prodi)'}
+                        Scope:{' '}
+                        {r.role_name === 'admin_master'
+                          ? 'Global Sistem'
+                          : r.nama_prodi || 'Pilih Program Studi'}
                       </span>
                     </div>
                     <button
@@ -1103,7 +1117,12 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                   </span>
                   <select
                     value={addRoleId}
-                    onChange={(e) => setAddRoleId(Number(e.target.value))}
+                    onChange={(e) => {
+                      const nextId = Number(e.target.value);
+                      setAddRoleId(nextId);
+                      const nextRole = rolesMeta.find((r) => r.role_id === nextId)?.nama_role;
+                      if (nextRole === 'admin_master') setAddProdiId('');
+                    }}
                     className="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-label text-label-md px-gutter-md py-gutter-sm"
                   >
                     {rolesMeta.map((r) => (
@@ -1112,18 +1131,21 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <select
-                    value={addProdiId}
-                    onChange={(e) => setAddProdiId(e.target.value)}
-                    className="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm"
-                  >
-                    <option value="">Pilih Program Studi</option>
-                    {prodiMeta.map((p) => (
-                      <option key={p.prodi_id} value={String(p.prodi_id)}>
-                        {p.nama_prodi}
-                      </option>
-                    ))}
-                  </select>
+
+                  {!isDrawerMasterRole && (
+                    <select
+                      value={addProdiId}
+                      onChange={(e) => setAddProdiId(e.target.value)}
+                      className="w-full rounded-DEFAULT border border-outline bg-surface-card text-on-surface font-body text-body-md px-gutter-md py-gutter-sm"
+                    >
+                      <option value="">Pilih Program Studi</option>
+                      {prodiMeta.map((p) => (
+                        <option key={p.prodi_id} value={String(p.prodi_id)}>
+                          {p.nama_prodi}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                   <button
                     type="button"
                     onClick={handleAssignRole}
@@ -1200,12 +1222,17 @@ export const ManajemenPenggunaScreen: React.FC = () => {
               </div>
 
               {!editingUser && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div className={`grid grid-cols-1 ${isMasterForm ? '' : 'sm:grid-cols-2'} gap-gutter-md`}>
                   <div className="flex flex-col gap-gutter-xs">
                     <label className="font-label text-label-md text-on-surface">Role Awal</label>
                     <select
                       value={formRoleId}
-                      onChange={(e) => setFormRoleId(Number(e.target.value))}
+                      onChange={(e) => {
+                        const nextId = Number(e.target.value);
+                        setFormRoleId(nextId);
+                        const nextRole = rolesMeta.find((r) => r.role_id === nextId)?.nama_role;
+                        if (nextRole === 'admin_master') setFormProdiId('');
+                      }}
                       className="rounded-DEFAULT border border-outline px-gutter-md py-gutter-sm font-body text-body-md"
                     >
                       {rolesMeta.map((r) => (
@@ -1215,21 +1242,24 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                       ))}
                     </select>
                   </div>
-                  <div className="flex flex-col gap-gutter-xs">
-                    <label className="font-label text-label-md text-on-surface">Scope Prodi</label>
-                    <select
-                      value={formProdiId}
-                      onChange={(e) => setFormProdiId(e.target.value)}
-                      className="rounded-DEFAULT border border-outline px-gutter-md py-gutter-sm font-body text-body-md"
-                    >
-                      <option value="">Fakultas FSH (Lintas Prodi)</option>
-                      {prodiMeta.map((p) => (
-                        <option key={p.prodi_id} value={String(p.prodi_id)}>
-                          {p.nama_prodi}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+
+                  {!isMasterForm && (
+                    <div className="flex flex-col gap-gutter-xs">
+                      <label className="font-label text-label-md text-on-surface">Scope Prodi</label>
+                      <select
+                        value={formProdiId}
+                        onChange={(e) => setFormProdiId(e.target.value)}
+                        className="rounded-DEFAULT border border-outline px-gutter-md py-gutter-sm font-body text-body-md"
+                      >
+                        <option value="">Pilih Program Studi</option>
+                        {prodiMeta.map((p) => (
+                          <option key={p.prodi_id} value={String(p.prodi_id)}>
+                            {p.nama_prodi}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1325,7 +1355,7 @@ export const ManajemenPenggunaScreen: React.FC = () => {
                   type="text"
                   value={fakKode}
                   onChange={(e) => setFakKode(e.target.value)}
-                  placeholder="cth. FSH atau FT"
+                  placeholder="cth. Soshum atau FT"
                   className="rounded-DEFAULT border border-outline px-gutter-md py-gutter-sm font-mono text-body-md uppercase"
                 />
               </div>
