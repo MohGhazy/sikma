@@ -1,8 +1,21 @@
+# Environment & secrets
+.env*
+!.env.example
+
+# Frontend (Node / Vite)
 node_modules/
 build/
 dist/
 coverage/
+
+# Backend (Python / Django)
+venv/
+backend/venv/
+backend/media/
+**/__pycache__/
+*.py[cod]
+*.sqlite3
+
+# OS / Logs
 .DS_Store
 *.log
-.env*
-!.env.example

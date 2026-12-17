@@ -46,7 +46,7 @@ api.interceptors.response.use(
           localStorage.removeItem('sikma_access_token');
           localStorage.removeItem('sikma_refresh_token');
           localStorage.removeItem('sikma_active_role');
-          window.location.href = '/';
+          window.location.href = '/login';
           return Promise.reject(refreshError);
         }
       }

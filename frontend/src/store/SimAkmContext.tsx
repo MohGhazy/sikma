@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getScreenFromPath, SCREEN_PATHS } from '../routes';
 import {
   AcademicYearConfig,
   AppNotification,
@@ -43,7 +45,7 @@ interface SimAkmContextValue {
   pushToast: (text: string, type?: 'success' | 'error' | 'info') => void;
   dismissToast: (id: string) => void;
 
-  // Legacy signatures (no-op, seluruh operasi data kini langsung melalui REST API Django)
+  // Legacy signatures (no-op, seluruh operasi data melalui REST API Django)
   submitActivity: (payload: any) => void;
   approveSubmission: (submissionId: string, mode: ValidatorMode, note?: string) => void;
   rejectSubmission: (submissionId: string, mode: ValidatorMode, reason: string) => void;
@@ -97,7 +99,11 @@ const LEGACY_MOCK_STORAGE_KEY = 'simakm_app_state_v1';
 const SimAkmContext = createContext<SimAkmContextValue | null>(null);
 
 export const SimAkmProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activeScreen, setActiveScreenState] = useState<AppScreen>('dashboard');
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const activeScreen: AppScreen = getScreenFromPath(location.pathname) ?? 'dashboard';
+
   const [persona, setPersona] = useState<PortalPersona>('mahasiswa');
   const [studentSubRole, setStudentSubRole] = useState<StudentSubRole>('Mahasiswa');
   const [validatorMode, setValidatorMode] = useState<ValidatorMode>('Kaprodi');
@@ -113,6 +119,17 @@ export const SimAkmProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
   }, []);
 
+  // Jaga keselarasan persona saat navigasi lewat URL / Back / Forward
+  useEffect(() => {
+    if (activeScreen === 'validasi' || activeScreen === 'riwayat-validasi') {
+      setPersona('validator');
+    } else if (activeScreen === 'rubrik' || activeScreen === 'pengguna') {
+      setPersona('admin');
+    } else if (activeScreen !== 'katalog') {
+      setPersona('mahasiswa');
+    }
+  }, [activeScreen]);
+
   const pushToast = (text: string, type: 'success' | 'error' | 'info' = 'success') => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     setToasts((prev) => [...prev, { id, text, type }]);
@@ -125,27 +142,36 @@ export const SimAkmProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  const setActiveScreen = (screen: AppScreen) => {
-    setActiveScreenState(screen);
-    if (screen === 'validasi' || screen === 'riwayat-validasi') {
-      setPersona('validator');
-    } else if (screen === 'rubrik' || screen === 'pengguna') {
-      setPersona('admin');
-    } else {
-      setPersona('mahasiswa');
-    }
-  };
+  const setActiveScreen = useCallback(
+    (screen: AppScreen) => {
+      const targetPath = SCREEN_PATHS[screen] || '/dashboard';
+      if (location.pathname !== targetPath) {
+        navigate(targetPath);
+      }
+      if (screen === 'validasi' || screen === 'riwayat-validasi') {
+        setPersona('validator');
+      } else if (screen === 'rubrik' || screen === 'pengguna') {
+        setPersona('admin');
+      } else if (screen !== 'katalog') {
+        setPersona('mahasiswa');
+      }
+    },
+    [location.pathname, navigate]
+  );
 
-  const switchPortal = (nextPersona: PortalPersona, targetScreen?: AppScreen) => {
-    setPersona(nextPersona);
-    if (targetScreen) {
-      setActiveScreenState(targetScreen);
-      return;
-    }
-    if (nextPersona === 'mahasiswa') setActiveScreenState('dashboard');
-    else if (nextPersona === 'validator') setActiveScreenState('validasi');
-    else setActiveScreenState('rubrik');
-  };
+  const switchPortal = useCallback(
+    (nextPersona: PortalPersona, targetScreen?: AppScreen) => {
+      setPersona(nextPersona);
+      if (targetScreen) {
+        navigate(SCREEN_PATHS[targetScreen] || '/dashboard');
+        return;
+      }
+      if (nextPersona === 'mahasiswa') navigate('/dashboard');
+      else if (nextPersona === 'validator') navigate('/validasi');
+      else navigate('/rubrik');
+    },
+    [navigate]
+  );
 
   const noop = () => {};
 

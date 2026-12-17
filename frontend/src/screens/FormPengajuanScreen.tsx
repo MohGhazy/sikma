@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { NotificationBell } from '../components/NotificationBell';
 import { useAuth } from '../context/AuthContext';
-import { AVATAR_MAHASISWA } from '../data/initialData';
 import api from '../services/api';
 import { useSimAkm } from '../store/SimAkmContext';
 
@@ -359,11 +358,6 @@ export const FormPengajuanScreen: React.FC = () => {
           <NotificationBell />
 
           <div className="pl-gutter-md border-l border-outline flex items-center gap-gutter-sm shrink-0">
-            <Avatar
-              src={AVATAR_MAHASISWA}
-              name={user?.nama_lengkap ?? 'Mahasiswa'}
-              sizeClass="w-9 h-9"
-            />
             <div className="hidden xl:flex flex-col min-w-0">
               <span className="font-label text-label-md text-on-surface whitespace-nowrap">
                 {user?.nama_lengkap}

@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ShellLayout } from './components/ShellLayout';
 import { LoginScreen } from './screens/LoginScreen';
@@ -13,16 +14,41 @@ import {
   RiwayatValidasiScreen,
 } from './screens/SecondaryScreens';
 import { ValidasiScreen } from './screens/ValidasiScreen';
+import { SCREEN_PATHS } from './routes';
 import { SimAkmProvider, useSimAkm } from './store/SimAkmContext';
 import { AppScreen, PortalPersona } from './types/simakm';
 
+const renderScreenElement = (screen: AppScreen): React.ReactElement => {
+  switch (screen) {
+    case 'dashboard':
+      return <DashboardScreen />;
+    case 'pengajuan':
+      return <FormPengajuanScreen />;
+    case 'riwayat':
+      return <RiwayatPengajuanScreen />;
+    case 'katalog':
+      return <KatalogRubrikScreen />;
+    case 'profil':
+      return <ProfilDpaScreen />;
+    case 'validasi':
+      return <ValidasiScreen />;
+    case 'riwayat-validasi':
+      return <RiwayatValidasiScreen />;
+    case 'rubrik':
+      return <MasterRubrikScreen />;
+    case 'pengguna':
+      return <ManajemenPenggunaScreen />;
+  }
+};
+
 const ScreenRouter: React.FC = () => {
   const { activeRole, hasPermission } = useAuth();
-  const { activeScreen, setActiveScreen, switchPortal } = useSimAkm();
+  const { setPersona } = useSimAkm();
+  const navigate = useNavigate();
+  const prevRoleRef = useRef<string | null>(null);
 
   const roleName = activeRole?.role_name || 'mahasiswa';
 
-  // Tentukan daftar layar yang diizinkan berdasarkan permission role aktif
   const { allowedScreens, defaultScreen } = useMemo(() => {
     const allowed: AppScreen[] = [];
 
@@ -46,7 +72,7 @@ const ScreenRouter: React.FC = () => {
     return { allowedScreens: allowed, defaultScreen: fallback };
   }, [activeRole]);
 
-  // Sinkronkan persona & arahkan ke layar default saat role aktif berubah
+  // Arahkan ke halaman utama role baru HANYA saat user berpindah peran di Role Switcher
   useEffect(() => {
     const mappedPersona: PortalPersona =
       roleName === 'mahasiswa'
@@ -55,36 +81,30 @@ const ScreenRouter: React.FC = () => {
         ? 'admin'
         : 'validator';
 
-    switchPortal(mappedPersona);
-    setActiveScreen(defaultScreen);
-  }, [roleName, defaultScreen]);
+    setPersona(mappedPersona);
 
-  const safeScreen: AppScreen = allowedScreens.includes(activeScreen)
-    ? activeScreen
-    : defaultScreen;
+    if (prevRoleRef.current !== null && prevRoleRef.current !== roleName) {
+      navigate(SCREEN_PATHS[defaultScreen], { replace: true });
+    }
+    prevRoleRef.current = roleName;
+  }, [roleName, defaultScreen, navigate, setPersona]);
 
-  switch (safeScreen) {
-    case 'dashboard':
-      return <DashboardScreen />;
-    case 'pengajuan':
-      return <FormPengajuanScreen />;
-    case 'riwayat':
-      return <RiwayatPengajuanScreen />;
-    case 'katalog':
-      return <KatalogRubrikScreen />;
-    case 'profil':
-      return <ProfilDpaScreen />;
-    case 'validasi':
-      return <ValidasiScreen />;
-    case 'riwayat-validasi':
-      return <RiwayatValidasiScreen />;
-    case 'rubrik':
-      return <MasterRubrikScreen />;
-    case 'pengguna':
-      return <ManajemenPenggunaScreen />;
-    default:
-      return <DashboardScreen />;
-  }
+  const defaultPath = SCREEN_PATHS[defaultScreen];
+
+  return (
+    <Routes>
+      {allowedScreens.map((screen) => (
+        <Route
+          key={screen}
+          path={SCREEN_PATHS[screen]}
+          element={renderScreenElement(screen)}
+        />
+      ))}
+      <Route path="/login" element={<Navigate to={defaultPath} replace />} />
+      <Route path="/" element={<Navigate to={defaultPath} replace />} />
+      <Route path="*" element={<Navigate to={defaultPath} replace />} />
+    </Routes>
+  );
 };
 
 const AuthenticatedApp: React.FC = () => {
@@ -99,7 +119,12 @@ const AuthenticatedApp: React.FC = () => {
   }
 
   if (!user) {
-    return <LoginScreen />;
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginScreen />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    );
   }
 
   return (
@@ -113,8 +138,10 @@ const AuthenticatedApp: React.FC = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AuthenticatedApp />
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <AuthenticatedApp />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

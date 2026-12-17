@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { useAuth } from '../context/AuthContext';
-import { AVATAR_DOSEN, AVATAR_MAHASISWA } from '../data/initialData';
+// import { AVATAR_DOSEN, AVATAR_MAHASISWA } from '../data/initialData';
 import api from '../services/api';
 import { useSimAkm } from '../store/SimAkmContext';
 
@@ -323,12 +323,7 @@ export const ValidasiScreen: React.FC = () => {
                 </div>
               )}
             </div>
-
-            <Avatar
-              src={AVATAR_DOSEN}
-              name={user?.nama_lengkap || 'Validator'}
-              sizeClass="w-9 h-9"
-            />
+    
           </div>
         </div>
 
@@ -492,12 +487,6 @@ export const ValidasiScreen: React.FC = () => {
             <div className="p-gutter-xl border-b border-outline flex flex-col gap-gutter-lg">
               <div className="flex flex-wrap items-start justify-between gap-gutter-lg">
                 <div className="flex items-center gap-gutter-lg">
-                  <Avatar
-                    src={AVATAR_MAHASISWA}
-                    name={selectedItem.nama_mahasiswa}
-                    sizeClass="w-14 h-14"
-                    shapeClass="rounded-xl"
-                  />
                   <div className="flex flex-col gap-gutter-xs">
                     <div className="flex flex-wrap items-center gap-gutter-sm">
                       <h2 className="font-headline text-headline-md text-on-surface">

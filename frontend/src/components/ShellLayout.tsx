@@ -3,6 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { useSimAkm } from '../store/SimAkmContext';
 import { AppScreen } from '../types/simakm';
+import { Link } from 'react-router-dom';
+import { SCREEN_PATHS } from '../routes';
 
 interface NavItem {
   id: AppScreen;
@@ -27,7 +29,7 @@ const STAGE_EXPECTED_STATUS: Record<string, string> = {
 
 export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, activeRole, switchRole, logout, hasPermission } = useAuth();
-  const { activeScreen, setActiveScreen, toasts, dismissToast } = useSimAkm();
+  const { activeScreen, toasts, dismissToast } = useSimAkm();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [queueBadgeCount, setQueueBadgeCount] = useState<number>(0);
@@ -101,11 +103,6 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
     ? 'validasi'
     : 'rubrik';
 
-  const handleNavClick = (screen: AppScreen) => {
-    setActiveScreen(screen);
-    setMobileMenuOpen(false);
-  };
-
   const handleRoleSwitch = (nextRole: string) => {
     switchRole(nextRole);
     setMobileMenuOpen(false);
@@ -116,9 +113,9 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       <div className="flex flex-col gap-section">
         {/* Brand Logo */}
         <div className="flex items-center justify-between gap-gutter-md">
-          <button
-            type="button"
-            onClick={() => handleNavClick(defaultHomeScreen)}
+          <Link
+            to={SCREEN_PATHS[defaultHomeScreen]}
+            onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-lg"
           >
             <div className="w-10 h-10 rounded-lg bg-accent text-on-accent flex items-center justify-center shrink-0">
@@ -134,7 +131,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                 {ROLE_LABELS[roleName] || 'Portal SIKMA'}
               </span>
             </div>
-          </button>
+          </Link>
 
           <button
             type="button"
@@ -153,11 +150,11 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
           {navItems.map((item) => {
             const isActive = activeScreen === item.id;
             return (
-              <button
+              <Link
                 key={item.id}
-                type="button"
+                to={SCREEN_PATHS[item.id]}
                 aria-current={isActive ? 'page' : undefined}
-                onClick={() => handleNavClick(item.id)}
+                onClick={() => setMobileMenuOpen(false)}
                 className={`w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-DEFAULT font-label text-label-lg transition-colors duration-150 text-left ${
                   isActive
                     ? 'bg-accent text-on-accent'
@@ -186,7 +183,7 @@ export const ShellLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                     {item.badge}
                   </span>
                 )}
-              </button>
+              </Link>
             );
           })}
         </nav>

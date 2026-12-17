@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Avatar } from '../components/Avatar';
 import { NotificationBell } from '../components/NotificationBell';
 import { useAuth } from '../context/AuthContext';
-import { AVATAR_DOSEN, AVATAR_MAHASISWA } from '../data/initialData';
 import api from '../services/api';
 import { useSimAkm } from '../store/SimAkmContext';
 
@@ -210,7 +209,7 @@ export const DashboardScreen: React.FC = () => {
 
           {/* User Profile */}
           <div className="pl-gutter-md border-l border-outline flex items-center gap-gutter-sm shrink-0">
-            <Avatar src={AVATAR_MAHASISWA} name={mahasiswa.nama_lengkap} sizeClass="w-9 h-9" />
+            
             <div className="hidden xl:flex flex-col min-w-0">
               <span className="font-label text-label-md text-on-surface whitespace-nowrap">
                 {mahasiswa.nama_lengkap}
@@ -461,12 +460,6 @@ export const DashboardScreen: React.FC = () => {
 
               {/* DPA Profile Block */}
               <div className="p-gutter-lg rounded-lg bg-surface border border-outline flex items-center gap-gutter-lg">
-                <Avatar
-                  src={AVATAR_DOSEN}
-                  name={mahasiswa.dpa_nama}
-                  sizeClass="w-16 h-16"
-                  shapeClass="rounded-xl"
-                />
                 <div className="flex flex-col gap-gutter-xs min-w-0">
                   <span className="self-start inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true" />
